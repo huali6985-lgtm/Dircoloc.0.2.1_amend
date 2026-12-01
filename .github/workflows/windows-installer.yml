@@ -1,0 +1,72 @@
+name: Build DirColoc 0.2.1 Windows Installer
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v0.2.1"
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  windows-installer:
+    runs-on: windows-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: desktop/package.json
+
+      - name: Set up 64-bit R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.5.2"
+          use-public-rspm: true
+
+      - name: Verify build tools
+        shell: pwsh
+        run: |
+          Rscript --version
+          node --version
+          npm --version
+          Write-Host "R_HOME=$env:R_HOME"
+
+      - name: Build standalone NSIS installer
+        shell: pwsh
+        run: |
+          ./scripts/windows/build-installer.ps1 -RHome "$env:R_HOME"
+
+      - name: Verify installer exists
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem "desktop/dist" -Filter "DirColoc-Setup-0.2.1-x64.exe" -Recurse | Select-Object -First 1
+          if (-not $installer) {
+            Get-ChildItem "desktop/dist" -Recurse | Format-Table FullName, Length
+            throw "Expected Windows installer was not produced."
+          }
+          Get-Item $installer.FullName | Format-List FullName, Length
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DirColoc-0.2.1-Windows-x64-Installer
+          path: desktop/dist/DirColoc-Setup-0.2.1-x64.exe
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Attach installer to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: desktop/dist/DirColoc-Setup-0.2.1-x64.exe
+          fail_on_unmatched_files: true
