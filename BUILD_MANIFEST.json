@@ -1,0 +1,24 @@
+{
+  "name": "DirColoc",
+  "version": "0.2.1",
+  "target_platform": "Windows 10/11 x64",
+  "delivery": "Electron NSIS installer",
+  "bundled_runtime": "R runtime and R package library copied from a build machine",
+  "core_algorithm": "DirColoc 0.1.1 source retained",
+  "installer_built": false,
+  "reason_installer_not_built": "A Windows build host with R, Node.js and electron-builder is required; this environment cannot produce or test a native Windows installer.",
+  "tested": false,
+  "automated_windows_build": "GitHub Actions workflow added: .github/workflows/windows-installer.yml",
+  "workflow_executed": false,
+  "local_build": {
+    "entrypoint": "BUILD_DIRCOLOC_WINDOWS.bat",
+    "github_required": false,
+    "developer_build_machine_requirements": [
+      "Windows 10/11 x64",
+      "64-bit R",
+      "Node.js LTS with npm"
+    ],
+    "end_user_runtime_goal": "Bundled R runtime; no separate R or Node.js installation",
+    "exe_built_in_this_environment": false
+  }
+}

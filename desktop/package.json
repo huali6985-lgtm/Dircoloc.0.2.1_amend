@@ -1,0 +1,59 @@
+{
+  "name": "dircoloc-desktop",
+  "version": "0.2.1",
+  "description": "DirColoc 0.2.1 bilingual Windows standalone desktop application",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "org.dircoloc.desktop",
+    "productName": "DirColoc",
+    "asar": true,
+    "files": [
+      "main.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../staging/r-runtime",
+        "to": "r-runtime"
+      },
+      {
+        "from": "../staging/r-library",
+        "to": "r-library"
+      },
+      {
+        "from": "../staging/dircoloc-app",
+        "to": "dircoloc-app"
+      }
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "DirColoc-Setup-${version}-x64.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "DirColoc"
+    }
+  }
+}

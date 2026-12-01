@@ -1,0 +1,3 @@
+export(dircoloc_abf)
+export(run_dircoloc_app)
+S3method(print,dircoloc)

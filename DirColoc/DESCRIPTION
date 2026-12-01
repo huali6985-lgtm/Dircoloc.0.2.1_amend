@@ -1,0 +1,15 @@
+Package: DirColoc
+Type: Package
+Title: Direction-Aware Bayesian Colocalization Analysis
+Version: 0.2.1
+Authors@R: person("DirColoc", "Development Team", role = c("aut", "cre"), email = "dircoloc@example.org")
+Description: Performs two-trait Bayesian colocalization and decomposes the shared-causal-variant posterior into direction-concordant and direction-discordant components. Includes a bilingual Shiny analysis interface that can be launched in a desktop Electron shell.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+Depends: R (>= 4.1.0)
+Imports: stats, utils
+Suggests: shiny (>= 1.7.0), DT, ggplot2, testthat (>= 3.0.0)
+Config/testthat/edition: 3
+NeedsCompilation: no
